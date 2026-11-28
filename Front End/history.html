@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz History | EduQuiz AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/history.css" />
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="dashboard.html" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">EduQuiz <span class="badge">AI</span></span>
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="upload.html" class="nav-link">Upload Material</a>
+        <a href="generate-quiz.html" class="nav-link">Generate Quiz</a>
+        <a href="history.html" class="nav-link active">History</a>
+        <div class="nav-auth">
+          <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="history-wrapper">
+    
+    <!-- Latest Result Banner (Hidden by default, shown via JS if a quiz was just taken) -->
+    <section class="latest-result-card hidden" id="latestResultCard">
+      <div class="result-header">
+        <h2>🎉 Quiz Completed!</h2>
+        <p>Here is how you performed on your recently generated assessment.</p>
+      </div>
+
+      <div class="score-display-box">
+        <div class="score-circle large" id="finalScoreCircle">
+          <span id="finalScorePercent">0%</span>
+        </div>
+        <div class="score-stats">
+          <p class="doc-label">Source Document:</p>
+          <h3 id="resultDocName">document_name.pdf</h3>
+          <p class="score-text">You scored <strong id="finalScoreFraction">0 / 0</strong> points.</p>
+          <p class="ai-feedback" id="aiFeedback">Great job! Review the concepts you missed to improve your knowledge.</p>
+        </div>
+      </div>
+
+      <!-- Real per-question breakdown, populated by history.js from the
+           backend's graded response. This data was already being saved to
+           sessionStorage on submit, but nothing ever displayed it. -->
+      <div class="breakdown-list" id="breakdownList"></div>
+    </section>
+
+    <!-- Past Quizzes History List -->
+    <section class="history-list-section">
+      <div class="section-header">
+        <h2>Your Quiz History</h2>
+        <p>Review all your past assessments and AI feedback.</p>
+      </div>
+
+      <div class="history-grid" id="historyGrid">
+        <p class="muted">Loading your quiz history…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 EduQuiz AI. All rights reserved. Final Year Software Engineering Project.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

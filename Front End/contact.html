@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | EduQuiz AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">EduQuiz <span class="badge">AI</span></span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+        <div class="nav-auth">
+          <a href="login.html" class="btn btn-outline">Login</a>
+          <a href="register.html" class="btn btn-primary">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main style="max-width: 680px; margin: 3rem auto; padding: 0 1.5rem; flex: 1; width: 100%;">
+    <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-md);">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <h1 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--text-main);">Get in Touch</h1>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Have questions regarding this project? Send a message below.</p>
+      </div>
+
+      <form onsubmit="event.preventDefault(); alert('Message sent successfully!');" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+          <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-main);">Your Name</label>
+          <input type="text" placeholder="John Doe" required style="padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); outline: none; font-family: inherit;" />
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+          <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-main);">Email Address</label>
+          <input type="email" placeholder="student@university.edu.ng" required style="padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); outline: none; font-family: inherit;" />
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+          <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-main);">Message</label>
+          <textarea rows="4" placeholder="Write your message here..." required style="padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); outline: none; font-family: inherit;"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 0.5rem;">Send Message</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 EduQuiz AI. All rights reserved. Final Year Software Engineering Project.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generate Quiz | EduQuiz AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/generate-quiz.css" />
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="dashboard.html" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">EduQuiz <span class="badge">AI</span></span>
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="upload.html" class="nav-link">Upload Material</a>
+        <a href="generate-quiz.html" class="nav-link active">Generate Quiz</a>
+        <a href="history.html" class="nav-link">History</a>
+        <div class="nav-auth">
+          <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Generator Container -->
+  <main class="quiz-wrapper">
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-header">
+        <h1>Configure Your Quiz</h1>
+        <p>Choose your settings below to customize your AI-generated assessment.</p>
+      </div>
+
+      <form id="generateQuizForm" class="quiz-form">
+
+        <!-- Source Material Selection -->
+        <div class="form-group" style="display:none;">
+          <label for="sourceDoc" class="form-label">Selected Source Material</label>
+          <select id="sourceDoc" class="form-control" required>
+            <option value="" disabled selected>Select a document...</option>
+            <option value="lecture_notes.pdf">lecture_notes.pdf (Recently Uploaded)</option>
+            <option value="operating_systems_ch3.pdf">operating_systems_ch3.pdf</option>
+            <option value="software_engineering_overview.docx">software_engineering_overview.docx</option>
+          </select>
+        </div>
+
+        <!-- Question Format Options -->
+        <div class="form-group">
+          <label class="form-label">Question Type</label>
+          <div class="format-options">
+            <label class="radio-card">
+              <input type="radio" name="questionType" value="mcq" checked />
+              <div class="radio-content">
+                <span class="radio-title">Multiple Choice (MCQ)</span>
+                <span class="radio-desc">Objective questions with 4 options</span>
+              </div>
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="questionType" value="theory" />
+              <div class="radio-content">
+                <span class="radio-title">Theory / Essay</span>
+                <span class="radio-desc">Open-ended conceptual questions, graded by AI</span>
+              </div>
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="questionType" value="truefalse" />
+              <div class="radio-content">
+                <span class="radio-title">True / False</span>
+                <span class="radio-desc">Quick statement verification</span>
+              </div>
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="questionType" value="fillblank" />
+              <div class="radio-content">
+                <span class="radio-title">Fill in the Blank</span>
+                <span class="radio-desc">Recall the missing word or phrase</span>
+              </div>
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="questionType" value="mixed" />
+              <div class="radio-content">
+                <span class="radio-title">Mixed Assessment</span>
+                <span class="radio-desc">A blend of all question types above</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Number of Questions Slider -->
+        <div class="form-group">
+          <div class="label-row">
+            <label for="questionCount" class="form-label">Number of Questions</label>
+            <span class="range-value" id="countDisplay">10 Questions</span>
+          </div>
+          <input
+            type="range"
+            id="questionCount"
+            min="1"
+            max="50"
+            step="1"
+            value="10"
+            class="range-slider"
+          />
+        </div>
+
+        <!-- Time Limit -->
+        <div class="form-group">
+          <div class="label-row">
+            <label for="timeLimit" class="form-label">Time Limit</label>
+            <span class="range-value" id="timeLimitDisplay">15 minutes</span>
+          </div>
+          <input
+            type="range"
+            id="timeLimit"
+            min="5"
+            max="120"
+            step="5"
+            value="15"
+            class="range-slider"
+          />
+        </div>
+
+        <!-- Difficulty Level -->
+        <div class="form-group">
+          <label for="difficulty" class="form-label">Difficulty Level</label>
+          <select id="difficulty" class="form-control">
+            <option value="easy">Easy (Definitions & Basic Concepts)</option>
+            <option value="medium" selected>Medium (Standard Exam Standard)</option>
+            <option value="hard">Hard (Advanced Analytical Questions)</option>
+          </select>
+        </div>
+
+        <button type="submit" id="generateBtn" class="btn btn-primary btn-block">
+          ⚡ Generate Quiz with AI
+        </button>
+      </form>
+    </div>
+
+    <!-- AI Loading Animation Screen (Initially Hidden) -->
+    <div class="quiz-card loading-card hidden" id="loadingCard">
+      <div class="spinner"></div>
+      <h2>Generating Questions...</h2>
+      <p id="loadingStatusText">Analyzing document text and formulating answers...</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 EduQuiz AI. All rights reserved. Final Year Software Engineering Project.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/generate-quiz.js"></script>
+</body>
+</html>

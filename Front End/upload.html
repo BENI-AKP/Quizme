@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Material | EduQuiz AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/upload.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="dashboard.html" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">EduQuiz <span class="badge">AI</span></span>
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="upload.html" class="nav-link active">Upload Material</a>
+        <a href="generate-quiz.html" class="nav-link">Generate Quiz</a>
+        <a href="history.html" class="nav-link">History</a>
+        <div class="nav-auth">
+          <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Upload Section Container -->
+  <main class="upload-wrapper">
+    <div class="upload-card">
+      <div class="upload-header">
+        <h1>Upload Study Materials</h1>
+        <p>Upload lecture slides, textbooks, or notes to generate tailored quizzes.</p>
+      </div>
+
+      <!-- Drag & Drop Zone -->
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">☁️</div>
+        <h3>Drag & Drop your files here</h3>
+        <p>Supports PDF, DOCX, PNG, or JPG (Max file size: 15MB)</p>
+        <span class="or-divider">OR</span>
+        <label for="fileInput" class="btn btn-primary btn-browse">Browse Files</label>
+        <input type="file" id="fileInput" accept=".pdf,.txt,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" class="hidden-input" />
+      </div>
+
+      <!-- File Preview List -->
+      <div class="file-preview-container hidden" id="filePreviewContainer">
+        <div class="file-item">
+          <div class="file-details">
+            <span class="file-icon">📄</span>
+            <div>
+              <p class="file-name" id="fileName">lecture_notes.pdf</p>
+              <span class="file-size" id="fileSize">2.4 MB</span>
+            </div>
+          </div>
+          <button class="btn-remove" id="removeFileBtn" title="Remove File">✕</button>
+        </div>
+
+        <button id="processBtn" class="btn btn-primary btn-block">
+          Process Document with AI
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 EduQuiz AI. All rights reserved. Final Year Software Engineering Project.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/upload.js"></script>
+</body>
+</html>

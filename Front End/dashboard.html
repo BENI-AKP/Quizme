@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | EduQuiz AI</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Main Design System CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Dashboard Specific CSS -->
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="dashboard.html" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">EduQuiz <span class="badge">AI</span></span>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu" id="navMenu">
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="upload.html" class="nav-link">Upload Material</a>
+        <a href="generate-quiz.html" class="nav-link">Generate Quiz</a>
+        <a href="history.html" class="nav-link">History</a>
+        <div class="nav-auth">
+          <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Dashboard Main Content -->
+  <main class="dashboard-wrapper">
+    
+    <!-- Welcome Header Banner -->
+    <section class="welcome-banner">
+      <div class="welcome-text">
+        <h1>Welcome back, <span id="userName">Student</span> 👋</h1>
+        <p>Ready to turn your study materials into interactive quizzes today?</p>
+      </div>
+      <a href="upload.html" class="btn btn-primary btn-banner">+ Upload New File</a>
+    </section>
+
+    <!-- Quick Action Cards Grid -->
+    <section class="actions-grid">
+      <a href="upload.html" class="action-card">
+        <div class="icon-box">📁</div>
+        <div class="card-text">
+          <h3>Upload Notes</h3>
+          <p>Extract questions from PDF, DOCX, or Images</p>
+        </div>
+      </a>
+
+      <a href="generate-quiz.html" class="action-card">
+        <div class="icon-box">⚡</div>
+        <div class="card-text">
+          <h3>Generate Quiz</h3>
+          <p>Create Multiple Choice or Theory tests</p>
+        </div>
+      </a>
+
+      <a href="history.html" class="action-card">
+        <div class="icon-box">📊</div>
+        <div class="card-text">
+          <h3>Quiz Performance</h3>
+          <p>Review past scores and AI grading feedback</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- Content Sections (Two Column Layout on Desktop) -->
+    <div class="dashboard-layout">
+      
+      <!-- Left Column: Recent Quiz Activity -->
+      <section class="content-card main-col">
+        <div class="card-header">
+          <h2>Recent Assessment</h2>
+          <a href="history.html" class="link-more">View All</a>
+        </div>
+
+        <!-- Populated entirely by dashboard.js from /api/quiz/history/mine.
+             This used to be hardcoded (CSC 401, 88%, etc.) regardless of
+             the logged-in account. -->
+        <div class="recent-quiz-box" id="recentQuizBox">
+          <p class="muted">Loading your most recent assessment…</p>
+        </div>
+      </section>
+
+      <!-- Right Column: Quick Stats -->
+      <aside class="content-card side-col">
+        <div class="card-header">
+          <h2>Your Overview</h2>
+        </div>
+
+        <div class="stats-list">
+          <div class="stat-row">
+            <span class="stat-title">Quizzes Finished</span>
+            <span class="stat-value" id="statQuizzesCompleted">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-title">Average Score</span>
+            <span class="stat-value" id="statAverageScore">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-title">Highest Score</span>
+            <span class="stat-value" id="statHighestScore">—</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-title">Files Uploaded</span>
+            <span class="stat-value" id="statFilesUploaded">—</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 EduQuiz AI. All rights reserved. Final Year Software Engineering Project.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+
+  <!-- FIX: this block was removed entirely. It checked localStorage for a
+       key called "user" (a combined user object), but nothing anywhere in
+       this app ever sets that key — login.js stores "user_name" and
+       "user_role" separately. That meant !user was always true, so this
+       script alerted "Access denied" and redirected to login on EVERY
+       dashboard visit, even when properly logged in. dashboard.js already
+       handles the real auth check and logout correctly, so this dead
+       duplicate code is gone. -->
+
+</body>
+</html>
