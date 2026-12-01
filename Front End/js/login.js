@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const registerForm = document.getElementById("registerForm");
   const authAlert = document.getElementById("authAlert");
 
-  const API_BASE_URL = "http://https://quizme-0vjn.onrender.com/api";
+  const API_BASE_URL = "https://quizme-0vjn.onrender.com://quizme-0vjn.onrender.com/api";
 
   function showAlert(message, type = "error") {
     authAlert.textContent = message;

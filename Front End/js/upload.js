@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (token) headers['Authorization'] = `Bearer ${token}`;
 
       console.log('[upload.js] sending request to /api/documents/upload ...');
-      const response = await fetch('http://https://quizme-0vjn.onrender.com/api/documents/upload', {
+      const response = await fetch('https://quizme-0vjn.onrender.com://quizme-0vjn.onrender.com/api/documents/upload', {
         method: 'POST',
         headers: headers,
         body: formData

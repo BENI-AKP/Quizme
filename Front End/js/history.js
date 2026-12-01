@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const headers = {};
       if (userToken) headers['Authorization'] = `Bearer ${userToken}`;
 
-      const response = await fetch("http://https://quizme-0vjn.onrender.com/api/quiz/history/mine", {
+      const response = await fetch("https://quizme-0vjn.onrender.com://quizme-0vjn.onrender.com/api/quiz/history/mine", {
         headers: headers,
       });
       const data = await response.json();
@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function downloadQuizExport(quizId, format, token) {
     try {
-      const response = await fetch(`http://https://quizme-0vjn.onrender.com/api/quiz/${quizId}/export?format=${format}`, {
+      const response = await fetch(`https://quizme-0vjn.onrender.com://quizme-0vjn.onrender.com/api/quiz/${quizId}/export?format=${format}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
