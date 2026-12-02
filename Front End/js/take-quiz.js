@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const headers = {};
       if (token) headers['Authorization'] = `Bearer ${token}`;
 
-      const response = await fetch(`https://quizme-0vjn.onrender.com://quizme-0vjn.onrender.com/api/quiz/${quizId}`, { headers: headers });
+      const response = await fetch(`://quizme-0vjn.onrender.com/api/quiz/${quizId}`, { headers: headers });
       const data = await response.json();
 
       if (!response.ok) {
@@ -197,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const headers = { "Content-Type": "application/json" };
       if (token) headers['Authorization'] = `Bearer ${token}`;
 
-      const response = await fetch("https://quizme-0vjn.onrender.com://quizme-0vjn.onrender.com/api/quiz/submit", {
+      const response = await fetch("https://quizme-0vjn.onrender.com/api/quiz/submit", {
         method: "POST",
         headers: headers,
         body: JSON.stringify({

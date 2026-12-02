@@ -55,7 +55,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const headers = { 'Content-Type': 'application/json' };
         if (token) headers['Authorization'] = `Bearer ${token}`;
 
-        const response = await fetch('https://quizme-0vjn.onrender.com://quizme-0vjn.onrender.com/api/quiz/generate', {
+        const response = await fetch('https://quizme-0vjn.onrender.com:/api/quiz/generate', {
+          
           method: 'POST',
           headers: headers,
           body: JSON.stringify({
