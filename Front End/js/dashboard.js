@@ -43,7 +43,7 @@ async function loadDashboardData(token) {
 
   // ---- Quiz history (reuses the same endpoint the History page uses) ----
   try {
-    const response = await fetch('://quizme-0vjn.onrender.com/api/quiz/history/mine', { headers });
+    const response = await fetch('https://quizme-0vjn.onrender.com/api/quiz/history/mine', { headers });
     const data = await response.json();
 
     if (!response.ok) {
